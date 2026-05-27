@@ -1,0 +1,4 @@
+invoice_id,customer_id,amount,status
+I001,C001,249.00,paid
+I002,C002,99.00,open
+I003,C003,799.00,void
