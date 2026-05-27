@@ -40,6 +40,8 @@ The tests cover SQL dependency parsing, CSV profiling, and catalog generation.
 ## Docs
 
 - [Architecture](docs/architecture.md)
+- [Sample catalog](examples/catalog/catalog.md)
+- [Sample lineage JSON](examples/catalog/lineage.json)
 
 ## Portuguese
 

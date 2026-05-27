@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from metadata_lineage_catalog.profiler import DatasetProfile
@@ -30,4 +31,21 @@ def write_catalog(profiles: list[DatasetProfile], lineage: list[SqlLineage], out
     output_dir.mkdir(parents=True, exist_ok=True)
     output_path = output_dir / "catalog.md"
     output_path.write_text(render_catalog(profiles, lineage), encoding="utf-8")
+    lineage_path = output_dir / "lineage.json"
+    lineage_path.write_text(
+        json.dumps(
+            [
+                {
+                    "file_name": item.file_name,
+                    "output_table": item.output_table,
+                    "input_tables": item.input_tables,
+                }
+                for item in lineage
+            ],
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     return output_path

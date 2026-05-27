@@ -1,0 +1,32 @@
+[
+  {
+    "file_name": "dim_customer.sql",
+    "input_tables": [
+      "raw.customers"
+    ],
+    "output_table": "marts.dim_customer"
+  },
+  {
+    "file_name": "fact_invoice.sql",
+    "input_tables": [
+      "marts.dim_customer",
+      "staging.stg_invoices"
+    ],
+    "output_table": "marts.fact_invoice"
+  },
+  {
+    "file_name": "mart_customer_revenue.sql",
+    "input_tables": [
+      "marts.dim_customer",
+      "staging.stg_invoices"
+    ],
+    "output_table": "marts.mart_customer_revenue"
+  },
+  {
+    "file_name": "stg_invoices.sql",
+    "input_tables": [
+      "raw.invoices"
+    ],
+    "output_table": "staging.stg_invoices"
+  }
+]
